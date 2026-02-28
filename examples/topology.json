@@ -1,0 +1,25 @@
+{
+  "services": [
+    {"name": "edge", "tier": "critical", "capacity": 5000, "error_budget": 0.01},
+    {"name": "api", "tier": "critical", "capacity": 3000, "error_budget": 0.01},
+    {"name": "auth", "tier": "critical", "capacity": 1800, "error_budget": 0.005},
+    {"name": "payments", "tier": "critical", "capacity": 1200, "error_budget": 0.005},
+    {"name": "catalog", "tier": "standard", "capacity": 2500, "error_budget": 0.02},
+    {"name": "cache", "tier": "standard", "capacity": 4000, "error_budget": 0.02},
+    {"name": "db", "tier": "critical", "capacity": 2000, "error_budget": 0.003}
+  ],
+  "dependencies": [
+    {"source": "edge", "target": "api", "strength": 0.95},
+    {"source": "api", "target": "auth", "strength": 0.72},
+    {"source": "api", "target": "payments", "strength": 0.82},
+    {"source": "api", "target": "catalog", "strength": 0.68},
+    {"source": "catalog", "target": "cache", "strength": 0.8},
+    {"source": "payments", "target": "db", "strength": 0.9},
+    {"source": "auth", "target": "db", "strength": 0.86}
+  ],
+  "failure_modes": [
+    {"name": "latency_spike", "severity": 0.55},
+    {"name": "partial_outage", "severity": 0.85},
+    {"name": "resource_exhaustion", "severity": 0.72}
+  ]
+}

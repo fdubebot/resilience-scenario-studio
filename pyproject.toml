@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resilience-scenario-studio"
+version = "0.1.0"
+description = "Plan and simulate resilience scenarios across service topologies"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Felix Autonomous Run" }]
+dependencies = []
+
+[project.scripts]
+resilience-studio = "resilience_studio.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
